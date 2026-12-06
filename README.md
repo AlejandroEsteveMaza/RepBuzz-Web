@@ -28,6 +28,6 @@ Deploy `dist/` to a static host. No server runtime is required. Serve directory 
 ## Update content
 
 - `src/lib/locales.ts` lists the app-supported locales; `src/content/` holds typed translations. `/` selects a language in the browser; explicit locale URLs remain stable. Only manual selections are saved.
-- `public/screens/` contains actual localized iOS simulator captures with demo data. The hero uses the timer portion of the original screenshot; routines and progress use the full screen. Do not present these as Android screenshots.
+- `public/screens/` contains actual localized iOS simulator captures with demo data. The hero shows the timer cropped below the configuration panel. Routines and progress show the full app screen without the system status bar. Do not present these as Android screenshots.
 - `public/badges/` contains unmodified artwork from [App Store Marketing Tools](https://toolbox.marketingtools.apple.com/app-store/), the [Apple marketing artwork package](https://developer.apple.com/app-store/marketing/guidelines/#section-badges) (Hindi), and [Google Play](https://play.google.com/intl/en_us/badges/).
 - The footer links the shared RepBuzz privacy policy for iOS and Android. The terms link points to Apple's iOS terms only.
