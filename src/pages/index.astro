@@ -1,8 +1,17 @@
 ---
 import Page from '../layouts/Page.astro';
 import LanguageLinks from '../components/LanguageLinks.astro';
+import { site } from '../lib/site.ts';
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'RepBuzz',
+  url: `${site}/`,
+};
 ---
 <Page locale="en" title="RepBuzz — Choose your language" description="RepBuzz is a rest timer and workout log for strength training. Choose your language.">
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
   <main class="entry shell">
     <script is:inline>
       {

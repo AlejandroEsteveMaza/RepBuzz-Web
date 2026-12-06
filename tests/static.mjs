@@ -51,6 +51,24 @@ test('emits reciprocal hreflang, self-canonicals, and a sitemap for all static p
   assert.ok(read('robots.txt').includes(`Sitemap: ${site}/sitemap.xml`));
 });
 
+test('declares RepBuzz as the site name only on the canonical homepage', () => {
+  const jsonLd = (html) => Array.from(
+    html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g),
+    ([, json]) => JSON.parse(json),
+  );
+  assert.deepEqual(jsonLd(read('index.html')), [{
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'RepBuzz',
+    url: `${site}/`,
+  }]);
+
+  for (const { code } of locales) {
+    const entities = jsonLd(read(`${localePath(code).slice(1)}index.html`));
+    assert.deepEqual(entities.map((entity) => entity['@type']), ['MobileApplication'], code);
+  }
+});
+
 test('each landing renders localized product content, both stores, and native imagery', () => {
   for (const { code } of locales) {
     const path = localePath(code).slice(1);
