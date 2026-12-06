@@ -79,16 +79,23 @@ html:where(:lang(hi), :lang(ja), :lang(ko), :lang(zh)) :is(.hero-title, .display
   line-height: 1.5;
   margin-block: 1.35rem 1rem;
 }
-.store-links { @apply flex flex-wrap items-center; gap: .2rem .4rem; }
+.store-links {
+  @apply flex flex-wrap items-center;
+  --badge-width: clamp(8.25rem, 40vw, 10.075rem);
+  gap: .25rem .75rem;
+}
 .store-link {
   @apply flex flex-col items-center justify-center;
   position: relative;
   min-block-size: 3.9rem;
   white-space: nowrap;
 }
-.store-link-apple { padding-inline: .55rem; margin-inline-start: -.55rem; }
-.store-link-apple img { height: 2.5rem; width: auto; }
-.store-link-play img { height: 3.9rem; width: auto; }
+.store-link img { inline-size: var(--badge-width); max-inline-size: none; block-size: auto; }
+/* The English Google Play asset has 41px of padding on each side of its 564px artwork. */
+.store-link-play:lang(en) img {
+  inline-size: calc(var(--badge-width) * 646 / 564);
+  margin-inline: calc(var(--badge-width) * -41 / 564);
+}
 .store-link:focus-visible { outline-offset: 1px; }
 
 .hero-media {
