@@ -2,12 +2,40 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
+import { runInNewContext } from 'node:vm';
 import { copy } from '../src/content/copy.ts';
 import { localePath, locales } from '../src/lib/locales.ts';
 import { privacy, site, terms } from '../src/lib/site.ts';
 
 const dist = new URL('../dist/', import.meta.url);
 const read = (file) => readFileSync(new URL(file, dist), 'utf8');
+
+test('suppresses only the root language picker before paint and restores it if navigation stalls', () => {
+  const root = read('index.html');
+  const main = root.match(/<main\b([^>]*)>\s*<script>([\s\S]*?)<\/script>([\s\S]*?)<\/main>/);
+  assert.ok(main, 'the classic script must run before the first visible picker content');
+  assert.doesNotMatch(main[1], /\bhidden\b/, 'the picker must start visible without JavaScript');
+  for (const { code } of locales) assert.ok(main[3].includes(`href="${localePath(code)}"`), code);
+
+  const picker = { hidden: false };
+  let restore;
+  runInNewContext(main[2], {
+    document: { currentScript: { parentElement: picker } },
+    setTimeout(callback, delay) {
+      assert.ok(delay > 0 && delay <= 1000, 'the picker must not remain hidden indefinitely');
+      restore = callback;
+    },
+  });
+  assert.equal(picker.hidden, true);
+  assert.equal(typeof restore, 'function');
+  restore();
+  assert.equal(picker.hidden, false);
+
+  for (const { code } of locales) {
+    const localized = read(`${localePath(code).slice(1)}index.html`);
+    assert.ok(!localized.includes(main[2]), code);
+  }
+});
 
 test('emits reciprocal hreflang, self-canonicals, and a sitemap for all static pages', () => {
   const pages = [['x-default', '/'], ...locales.map(({ code }) => [code, localePath(code)])];

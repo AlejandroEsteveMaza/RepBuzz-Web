@@ -31,7 +31,7 @@ Publish changes to `main` through the repository's normal workflow. Netlify auto
 | Alternate URL | `https://repbuzz.netlify.app`; canonical URLs still point to the official domain |
 | Plan | Netlify Free Legacy, shared team limits: 100 GB bandwidth and 300 build minutes per month, one concurrent build, 1 million Edge Function invocations, and 500 projects |
 
-`src/lib/site.ts` owns the production origin. `/` selects a locale in the browser; explicit locale URLs remain stable. Legal pages are linked externally and support is by email.
+`src/lib/site.ts` owns the production origin. `/` selects a locale in the browser; explicit locale URLs remain stable. The root language picker stays visible without JavaScript and reappears if automatic navigation stalls. Legal pages are linked externally and support is by email.
 
 ### DNS and HTTPS
 

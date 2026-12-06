@@ -4,6 +4,14 @@ import LanguageLinks from '../components/LanguageLinks.astro';
 ---
 <Page locale="en" title="RepBuzz — Choose your language" description="RepBuzz is a rest timer and workout log for strength training. Choose your language.">
   <main class="entry shell">
+    <script is:inline>
+      {
+        const picker = document.currentScript.parentElement;
+        // Hide the picker before it can flash, but restore it if navigation stalls.
+        picker.hidden = true;
+        setTimeout(() => { picker.hidden = false; }, 1000);
+      }
+    </script>
     <p class="brand"><img src="/icon.webp" alt="" width="44" height="44" /> RepBuzz</p>
     <h1>Choose your language</h1>
     <nav aria-label="Languages"><LanguageLinks /></nav>
