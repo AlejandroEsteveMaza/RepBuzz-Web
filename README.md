@@ -23,7 +23,7 @@ npm run verify:build
 npm run preview
 ```
 
-Deploy `dist/` to a static host. No server runtime is required. Serve directory indexes and keep the localized paths intact. `src/lib/site.ts` defines the production origin and the store and legal destinations.
+For production settings, verification, and rollback, see [Deployment](docs/DEPLOYMENT.md).
 
 ## Update content
 

@@ -29,7 +29,7 @@ export function preferredLocale(preferences: readonly string[]): Locale {
   for (const preference of preferences) {
     try {
       const request = new Intl.Locale(preference);
-      if (request.language === 'und') continue;
+      if (!request.language || request.language === 'und') continue;
       const exact = codes.get(request.baseName.toLowerCase());
       if (exact) return exact;
 
