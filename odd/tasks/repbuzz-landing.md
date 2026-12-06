@@ -15,7 +15,7 @@ Delivery: local work-unit commits, ask-on-risk for publication. Runner: npm, Nod
 ## Tasks
 
 - [x] T1 — S4–S6: verified locale matching, entry routing rules and centralized destinations; inline (dependent foundation); `233630e`, five unit tests and independent emitted-script recheck passed.
-- [ ] T2 — S1–S7: static framework, branded landing, native captures, translations, downloads/legal, SEO, docs and visual checks; inline (uses T1), partial (store artwork/legal gaps; review pending); Risk: item 5 (new dependencies and build environment).
+- [ ] T2 — S1–S7: static framework, branded landing, native captures, translations, downloads/legal, SEO, docs and visual checks; inline (uses T1); `78b4edb`, partial (Hindi badge, Android privacy policy and native review unavailable); Risk: item 5 (new dependencies and build environment).
 
 ## Log
 
@@ -29,6 +29,8 @@ Delivery: local work-unit commits, ask-on-risk for publication. Runner: npm, Nod
 - Independent verification found that `Intl.Locale.maximize()` inferred a supported language for `und` and masked later preferences. The new regression reproduced `en`/`pt-PT` instead of `fr`/`ja`; skipping undetermined languages before maximizing passed the focused test, all five unit tests, both static checks, type checking and production build. Independent recheck pending.
 - Clean `npm ci --offline` from the lockfile succeeded in scratch on Node 26.13.1 and produced the same 16 pages; both static checks passed. Node 22.18 was unavailable locally. No dependency script permissions were changed.
 - Independent S5 recheck passed the focused regression, rebuilt all 16 pages, and passed three emitted-script probes. T1 commit `233630e` assessed medium/under_budget against the baseline. Its boundary remains open for the subsequent high-risk site commit.
+- T2 commit `78b4edb`: 755 authored changed lines excluding the downloaded/generated artwork, lockfile and logbook; T1+T2 total 880. The static check, 5 unit tests, 2 built-page tests, isolated offline install and 16-page build passed on Node 26.13.1. Independent verifier ran and rechecked the sole reproduced functional blocker.
+- Native assessment of the open T1–T2 slice: high/high_risk (item 5). Exact START returned `lens_context_budget_exceeded`, `mutation_outcome: not_started`; no native review ran and no authority was created. The same slice was not retried. Any later review needs a smaller candidate; neither local commits nor the review assessment authorize publication. No push or deployment performed.
 
 ### L1 — User brief (verbatim)
 # Proyecto: Web oficial de RepBuzz
