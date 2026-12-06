@@ -88,7 +88,6 @@ html:where(:lang(hi), :lang(ja), :lang(ko), :lang(zh)) :is(.hero-title, .display
 }
 .store-link-apple { padding-inline: .55rem; margin-inline-start: -.55rem; }
 .store-link-apple img { height: 2.5rem; width: auto; }
-.store-link-apple span { color: var(--color-chalk); font-size: .75rem; margin-block-start: .25rem; }
 .store-link-play img { height: 3.9rem; width: auto; }
 .store-link:focus-visible { outline-offset: 1px; }
 

@@ -17,7 +17,7 @@ export const copy = {
     routinesAlt: 'Liste over gemte træningsprogrammer', progressAlt: 'Månedlig træningsgraf og kalender', privacyTitle: 'Din træning. Dine regler.',
     privacyText: 'Du behøver ikke en konto for at komme i gang. Dine træningsdata er dine.',
     close: 'Mere træning. Færre distraktioner.', skip: 'Gå til indhold', language: 'Sprog',
-    apple: 'Hent i App Store', play: 'Hent på Google Play', privacy: 'Privatliv (iOS)', support: 'Support', terms: 'Vilkår (iOS)',
+    apple: 'Hent i App Store', play: 'Hent på Google Play', privacy: 'Privatliv', support: 'Support', terms: 'Vilkår (iOS)',
   },
   de: {
     title: 'RepBuzz — Pausentimer und Trainingstagebuch', description: 'Behalte Satzpausen, Sätze und Fortschritte im Krafttraining im Blick.',
@@ -27,7 +27,7 @@ export const copy = {
     routinesAlt: 'Liste gespeicherter Trainingspläne', progressAlt: 'Trainingsdiagramm und Monatskalender', privacyTitle: 'Dein Training. Deine Regeln.',
     privacyText: 'Du kannst ohne Konto loslegen. Deine Trainingsdaten gehören dir.',
     close: 'Mehr Training. Weniger Ablenkung.', skip: 'Zum Inhalt', language: 'Sprache',
-    apple: 'Im App Store laden', play: 'Bei Google Play herunterladen', privacy: 'Datenschutz (iOS)', support: 'Support', terms: 'Bedingungen (iOS)',
+    apple: 'Im App Store laden', play: 'Bei Google Play herunterladen', privacy: 'Datenschutz', support: 'Support', terms: 'Bedingungen (iOS)',
   },
   en: {
     title: 'RepBuzz — Gym rest timer and workout log', description: 'Time your rests, log your sets, and see your progress in strength training.',
@@ -37,7 +37,7 @@ export const copy = {
     routinesAlt: 'List of saved workout routines', progressAlt: 'Monthly workout chart and calendar', privacyTitle: 'Your workout. Your rules.',
     privacyText: 'No account needed to get started. Your workout data is yours.',
     close: 'More training. Fewer distractions.', skip: 'Skip to content', language: 'Language',
-    apple: 'Download on the App Store', play: 'Get it on Google Play', privacy: 'Privacy (iOS)', support: 'Support', terms: 'Terms (iOS)',
+    apple: 'Download on the App Store', play: 'Get it on Google Play', privacy: 'Privacy', support: 'Support', terms: 'Terms (iOS)',
   },
   es: {
     title: 'RepBuzz — Temporizador de gimnasio y registro de entrenamientos',
@@ -48,7 +48,7 @@ export const copy = {
     routinesAlt: 'Lista de rutinas guardadas', progressAlt: 'Gráfico y calendario mensual de entrenamientos', privacyTitle: 'Tu entrenamiento. Tus reglas.',
     privacyText: 'Empieza sin crear una cuenta. Tus datos de entrenamiento te pertenecen.',
     close: 'Más entrenamiento. Menos distracciones.', skip: 'Saltar al contenido', language: 'Idioma',
-    apple: 'Descargar en el App Store', play: 'Disponible en Google Play', privacy: 'Privacidad (iOS)', support: 'Soporte', terms: 'Términos (iOS)',
+    apple: 'Descargar en el App Store', play: 'Disponible en Google Play', privacy: 'Privacidad', support: 'Soporte', terms: 'Términos (iOS)',
   },
   fr: {
     title: 'RepBuzz — Minuteur de repos et carnet de musculation',
@@ -59,7 +59,7 @@ export const copy = {
     routinesAlt: 'Liste des programmes enregistrés', progressAlt: 'Graphique et calendrier mensuel des séances', privacyTitle: 'Votre entraînement. Vos règles.',
     privacyText: 'Commencez sans créer de compte. Vos données d’entraînement vous appartiennent.',
     close: 'Plus d’entraînement. Moins de distractions.', skip: 'Aller au contenu', language: 'Langue',
-    apple: 'Télécharger dans l’App Store', play: 'Disponible sur Google Play', privacy: 'Confidentialité (iOS)', support: 'Assistance', terms: 'Conditions (iOS)',
+    apple: 'Télécharger dans l’App Store', play: 'Disponible sur Google Play', privacy: 'Confidentialité', support: 'Assistance', terms: 'Conditions (iOS)',
   },
   hi: {
     title: 'RepBuzz — जिम रेस्ट टाइमर और वर्कआउट लॉग', description: 'स्ट्रेंथ ट्रेनिंग में आराम का समय तय करें, सेट दर्ज करें और अपनी प्रगति देखें।',
@@ -69,7 +69,7 @@ export const copy = {
     routinesAlt: 'सेव किए गए वर्कआउट रूटीन की सूची', progressAlt: 'महीने के वर्कआउट का चार्ट और कैलेंडर', privacyTitle: 'आपका वर्कआउट। आपके नियम।',
     privacyText: 'शुरू करने के लिए खाता बनाने की ज़रूरत नहीं। आपका वर्कआउट डेटा आपका है।',
     close: 'ज़्यादा ट्रेनिंग। कम ध्यान भटकना।', skip: 'मुख्य सामग्री पर जाएँ', language: 'भाषा',
-    apple: 'App Store से डाउनलोड करें', play: 'Google Play से डाउनलोड करें', privacy: 'निजता (iOS)', support: 'सहायता', terms: 'शर्तें (iOS)',
+    apple: 'App Store से डाउनलोड करें', play: 'Google Play से डाउनलोड करें', privacy: 'निजता', support: 'सहायता', terms: 'शर्तें (iOS)',
   },
   it: {
     title: 'RepBuzz — Timer di recupero e diario di allenamento',
@@ -80,7 +80,7 @@ export const copy = {
     routinesAlt: 'Elenco delle schede di allenamento salvate', progressAlt: 'Grafico e calendario mensile degli allenamenti', privacyTitle: 'Il tuo allenamento. Le tue regole.',
     privacyText: 'Comincia senza creare un account. I dati dei tuoi allenamenti sono tuoi.',
     close: 'Più allenamento. Meno distrazioni.', skip: 'Vai al contenuto', language: 'Lingua',
-    apple: 'Scarica su App Store', play: 'Disponibile su Google Play', privacy: 'Privacy (iOS)', support: 'Assistenza', terms: 'Condizioni (iOS)',
+    apple: 'Scarica su App Store', play: 'Disponibile su Google Play', privacy: 'Privacy', support: 'Assistenza', terms: 'Condizioni (iOS)',
   },
   ja: {
     title: 'RepBuzz — 筋トレの休憩タイマーと記録', description: 'セット間の休憩を計り、セットを記録して、筋トレの進み具合を確認できます。',
@@ -90,7 +90,7 @@ export const copy = {
     routinesAlt: '保存したトレーニングメニューの一覧', progressAlt: '月ごとのトレーニンググラフとカレンダー', privacyTitle: '自分のトレーニングは、自分のもの。',
     privacyText: 'アカウントを作らずに始められます。トレーニングデータはあなたのものです。',
     close: 'もっと鍛える。余計なことは減らす。', skip: '本文へ移動', language: '言語',
-    apple: 'App Storeからダウンロード', play: 'Google Playで手に入れよう', privacy: 'プライバシー（iOS）', support: 'サポート', terms: '利用規約（iOS）',
+    apple: 'App Storeからダウンロード', play: 'Google Playで手に入れよう', privacy: 'プライバシー', support: 'サポート', terms: '利用規約（iOS）',
   },
   ko: {
     title: 'RepBuzz — 운동 휴식 타이머 및 기록', description: '근력 운동 중 휴식 시간을 재고, 세트를 기록하고, 변화를 확인하세요.',
@@ -100,7 +100,7 @@ export const copy = {
     routinesAlt: '저장된 운동 루틴 목록', progressAlt: '월별 운동 그래프와 캘린더', privacyTitle: '내 운동은 내 방식대로.',
     privacyText: '계정을 만들지 않아도 시작할 수 있어요. 운동 데이터는 내 것이니까요.',
     close: '운동에 더 집중하고, 방해는 줄이세요.', skip: '본문 바로가기', language: '언어',
-    apple: 'App Store에서 다운로드', play: 'Google Play에서 다운로드', privacy: '개인정보 보호(iOS)', support: '지원', terms: '이용약관(iOS)',
+    apple: 'App Store에서 다운로드', play: 'Google Play에서 다운로드', privacy: '개인정보 보호', support: '지원', terms: '이용약관(iOS)',
   },
   nb: {
     title: 'RepBuzz — Pausetidtaker og treningslogg', description: 'Ta tiden på pausene, loggfør settene og følg fremgangen i styrketreningen.',
@@ -110,7 +110,7 @@ export const copy = {
     routinesAlt: 'Liste over lagrede treningsprogrammer', progressAlt: 'Månedlig treningsgraf og kalender', privacyTitle: 'Din trening. Dine regler.',
     privacyText: 'Kom i gang uten å opprette en konto. Treningsdataene dine tilhører deg.',
     close: 'Mer trening. Færre distraksjoner.', skip: 'Gå til innhold', language: 'Språk',
-    apple: 'Last ned fra App Store', play: 'Tilgjengelig på Google Play', privacy: 'Personvern (iOS)', support: 'Brukerstøtte', terms: 'Vilkår (iOS)',
+    apple: 'Last ned fra App Store', play: 'Tilgjengelig på Google Play', privacy: 'Personvern', support: 'Brukerstøtte', terms: 'Vilkår (iOS)',
   },
   nl: {
     title: 'RepBuzz — Rusttimer en trainingslogboek', description: 'Meet je rusttijd, houd je sets bij en volg je vooruitgang bij krachttraining.',
@@ -120,7 +120,7 @@ export const copy = {
     routinesAlt: 'Lijst met opgeslagen trainingsschema’s', progressAlt: 'Trainingsgrafiek en maandkalender', privacyTitle: 'Jouw training. Jouw regels.',
     privacyText: 'Je hebt geen account nodig om te beginnen. Je trainingsgegevens blijven van jou.',
     close: 'Meer trainen. Minder afleiding.', skip: 'Naar inhoud', language: 'Taal',
-    apple: 'Download in de App Store', play: 'Ontdek het op Google Play', privacy: 'Privacy (iOS)', support: 'Ondersteuning', terms: 'Voorwaarden (iOS)',
+    apple: 'Download in de App Store', play: 'Ontdek het op Google Play', privacy: 'Privacy', support: 'Ondersteuning', terms: 'Voorwaarden (iOS)',
   },
   'pt-BR': {
     title: 'RepBuzz — Temporizador de descanso e diário de treino',
@@ -131,7 +131,7 @@ export const copy = {
     routinesAlt: 'Lista de rotinas de treino salvas', progressAlt: 'Gráfico e calendário mensal de treinos', privacyTitle: 'Seu treino. Suas regras.',
     privacyText: 'Comece sem precisar criar uma conta. Seus dados de treino são seus.',
     close: 'Mais treino. Menos distrações.', skip: 'Pular para o conteúdo', language: 'Idioma',
-    apple: 'Baixar na App Store', play: 'Disponível no Google Play', privacy: 'Privacidade (iOS)', support: 'Suporte', terms: 'Termos (iOS)',
+    apple: 'Baixar na App Store', play: 'Disponível no Google Play', privacy: 'Privacidade', support: 'Suporte', terms: 'Termos (iOS)',
   },
   'pt-PT': {
     title: 'RepBuzz — Temporizador de descanso e diário de treino',
@@ -142,7 +142,7 @@ export const copy = {
     routinesAlt: 'Lista de rotinas de treino guardadas', progressAlt: 'Gráfico e calendário mensal de treinos', privacyTitle: 'O teu treino. As tuas regras.',
     privacyText: 'Começa sem criar uma conta. Os teus dados de treino são teus.',
     close: 'Mais treino. Menos distrações.', skip: 'Saltar para o conteúdo', language: 'Idioma',
-    apple: 'Descarregar na App Store', play: 'Disponível no Google Play', privacy: 'Privacidade (iOS)', support: 'Apoio', terms: 'Termos (iOS)',
+    apple: 'Descarregar na App Store', play: 'Disponível no Google Play', privacy: 'Privacidade', support: 'Apoio', terms: 'Termos (iOS)',
   },
   sv: {
     title: 'RepBuzz — Vilotimer och träningslogg', description: 'Ta tid på vilan, logga dina set och följ dina framsteg i styrketräningen.',
@@ -152,7 +152,7 @@ export const copy = {
     routinesAlt: 'Lista över sparade träningsprogram', progressAlt: 'Träningsdiagram och månadskalender', privacyTitle: 'Din träning. Dina regler.',
     privacyText: 'Du behöver inget konto för att komma igång. Dina träningsdata är dina.',
     close: 'Mer träning. Färre distraktioner.', skip: 'Hoppa till innehållet', language: 'Språk',
-    apple: 'Hämta i App Store', play: 'Skaffa på Google Play', privacy: 'Integritet (iOS)', support: 'Support', terms: 'Villkor (iOS)',
+    apple: 'Hämta i App Store', play: 'Skaffa på Google Play', privacy: 'Integritet', support: 'Support', terms: 'Villkor (iOS)',
   },
   'zh-Hans': {
     title: 'RepBuzz — 健身休息计时与训练记录', description: '轻松管理力量训练的组间休息，记录组数，查看训练进步。',
@@ -162,6 +162,6 @@ export const copy = {
     routinesAlt: '已保存的训练计划列表', progressAlt: '每月训练图表和日历', privacyTitle: '你的训练，你做主。',
     privacyText: '无需注册账号即可开始。训练数据属于你。',
     close: '多一点训练，少一点打扰。', skip: '跳转到正文', language: '语言',
-    apple: '在 App Store 下载', play: '在 Google Play 下载', privacy: '隐私政策（iOS）', support: '支持', terms: '条款（iOS）',
+    apple: '在 App Store 下载', play: '在 Google Play 下载', privacy: '隐私政策', support: '支持', terms: '条款（iOS）',
   },
 } satisfies Record<Locale, Copy>;

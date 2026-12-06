@@ -15,7 +15,7 @@ Delivery: local work-unit commits, ask-on-risk for publication. Runner: npm, Nod
 ## Tasks
 
 - [x] T1 — S4–S6: verified locale matching, entry routing rules and centralized destinations; inline (dependent foundation); `233630e`, five unit tests and independent emitted-script recheck passed.
-- [ ] T2 — S1–S7: static framework, branded landing, native captures, translations, downloads/legal, SEO, docs and visual checks; inline (uses T1); `78b4edb`, partial (Hindi badge, Android privacy policy and native review unavailable); Risk: item 5 (new dependencies and build environment).
+- [ ] T2 — S1–S7: static framework, branded landing, native captures, translations, downloads/legal, SEO, docs and visual checks; inline (uses T1); `78b4edb`, partial (native review unavailable for the original candidate); Risk: item 5 (new dependencies and build environment).
 
 ## Log
 
@@ -31,6 +31,9 @@ Delivery: local work-unit commits, ask-on-risk for publication. Runner: npm, Nod
 - Independent S5 recheck passed the focused regression, rebuilt all 16 pages, and passed three emitted-script probes. T1 commit `233630e` assessed medium/under_budget against the baseline. Its boundary remains open for the subsequent high-risk site commit.
 - T2 commit `78b4edb`: 755 authored changed lines excluding the downloaded/generated artwork, lockfile and logbook; T1+T2 total 880. The static check, 5 unit tests, 2 built-page tests, isolated offline install and 16-page build passed on Node 26.13.1. Independent verifier ran and rechecked the sole reproduced functional blocker.
 - Native assessment of the open T1–T2 slice: high/high_risk (item 5). Exact START returned `lens_context_budget_exceeded`, `mutation_outcome: not_started`; no native review ran and no authority was created. The same slice was not retried. Any later review needs a smaller candidate; neither local commits nor the review assessment authorize publication. No push or deployment performed.
+- L4: “ya he actualizaro la politica para que crubra tambien android”. The published policy explicitly states that it applies to RepBuzz on iOS and Android. The same link now has a platform-neutral label in all 15 locales; the iOS attribution on the Apple terms link is unchanged.
+- L4 verification: the new built-page test failed on the old iOS-only privacy label and then passed for all 15 locales. Type checking, 16-page build, five unit tests, three static checks and `git diff --check` all passed. Native assessment of this update: medium/under_budget; no review due.
+- The user supplied Apple's artwork package. The black Hindi App Store SVG (`Download_on_the_App_Store_Badge_Blk_IN_CI_091224.svg`) is included byte-for-byte, and replaces both English fallback placements while retaining their Hindi accessible names. Visual readback confirmed the Devanagari artwork.
 
 ### L1 — User brief (verbatim)
 # Proyecto: Web oficial de RepBuzz

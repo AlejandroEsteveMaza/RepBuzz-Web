@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { copy } from '../src/content/copy.ts';
 import { localePath, locales } from '../src/lib/locales.ts';
-import { privacy, site } from '../src/lib/site.ts';
+import { privacy, site, terms } from '../src/lib/site.ts';
 
 const dist = new URL('../dist/', import.meta.url);
 const read = (file) => readFileSync(new URL(file, dist), 'utf8');
@@ -40,4 +41,23 @@ test('each landing renders localized product content, both stores, and native im
       assert.ok(existsSync(new URL(file, dist)), file);
     }
   }
+});
+
+test('links the shared privacy policy without labeling it iOS-only and preserves the iOS terms label', () => {
+  for (const { code } of locales) {
+    const html = read(`${localePath(code).slice(1)}index.html`);
+    const label = html.split(`href="${privacy}">`)[1]?.split('</a>')[0];
+    assert.ok(label, code);
+    assert.doesNotMatch(label, /iOS/u, code);
+    assert.ok(html.includes(`href="${terms}">${copy[code].terms}</a>`), code);
+  }
+});
+
+test('ships the unmodified official Hindi App Store badge with a localized accessible name', () => {
+  const badge = readFileSync(new URL('badges/hi/apple.svg', dist));
+  assert.equal(createHash('sha256').update(badge).digest('hex'),
+    'da5019bc161cc5a7ce3b7af50cdbc219d5a739e15b2b0cbd1cc93a57d5468ed3');
+  const html = read('hi/index.html');
+  assert.equal(html.split(`src="/badges/hi/apple.svg" alt="${copy.hi.apple}"`).length - 1, 2);
+  assert.ok(!html.includes(`<span aria-hidden="true">${copy.hi.apple}</span>`));
 });
