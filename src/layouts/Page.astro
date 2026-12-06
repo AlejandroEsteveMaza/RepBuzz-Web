@@ -1,0 +1,81 @@
+---
+import type { Locale } from '../lib/locales.ts';
+import { alternates } from '../lib/seo.ts';
+import { appleUrl, playUrl, site, socialImage } from '../lib/site.ts';
+import '../styles/global.css';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  landing?: boolean;
+}
+
+const { locale, title, description, landing = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'MobileApplication',
+  name: 'RepBuzz',
+  description,
+  url: canonical,
+  operatingSystem: ['iOS', 'Android'],
+  applicationCategory: 'HealthApplication',
+  inLanguage: locale,
+  downloadUrl: [appleUrl(), playUrl(locale)],
+};
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#071A46" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map(({ lang, href }) => <link rel="alternate" hreflang={lang} href={href} />)}
+    <link rel="icon" type="image/webp" href="/icon.webp" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RepBuzz" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content="RepBuzz" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content="RepBuzz" />
+    {landing && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />}
+  </head>
+  <body>
+    <slot />
+    <script>
+      import { entryTarget, LANGUAGE_KEY } from '../lib/locales.ts';
+
+      let saved: string | null = null;
+      try { saved = localStorage.getItem(LANGUAGE_KEY); } catch { /* Storage is optional. */ }
+      const next = entryTarget(location.pathname, saved, navigator.languages.length ? navigator.languages : [navigator.language]);
+      if (next) location.replace(next + location.search + location.hash);
+
+      const picker = document.querySelector<HTMLDetailsElement>('.language-picker');
+      picker?.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !picker.open) return;
+        picker.open = false;
+        picker.querySelector('summary')?.focus();
+      });
+
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-repbuzz-locale]')) {
+        link.addEventListener('click', () => {
+          const locale = link.dataset.repbuzzLocale;
+          if (!locale) return;
+          try { localStorage.setItem(LANGUAGE_KEY, locale); } catch { /* The real link still works. */ }
+        });
+      }
+    </script>
+  </body>
+</html>

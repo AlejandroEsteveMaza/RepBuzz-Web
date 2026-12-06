@@ -1,0 +1,19 @@
+---
+import { copy } from '../content/copy.ts';
+import { type Locale, localePath } from '../lib/locales.ts';
+import { appleUrl, playUrl } from '../lib/site.ts';
+
+interface Props { locale: Locale; secondary?: boolean }
+const { locale, secondary = false } = Astro.props;
+const badges = `/badges${localePath(locale)}`;
+const text = copy[locale];
+---
+<div class="store-links">
+  <a href={appleUrl()} class="store-link store-link-apple">
+    <img src={`${badges}apple.svg`} alt={text.apple} width="120" height="40" loading={secondary ? 'lazy' : undefined} />
+    {locale === 'hi' && <span aria-hidden="true">{text.apple}</span>}
+  </a>
+  <a href={playUrl(locale)} class="store-link store-link-play">
+    <img src={`${badges}play.png`} alt={text.play} width="646" height="250" loading={secondary ? 'lazy' : undefined} />
+  </a>
+</div>

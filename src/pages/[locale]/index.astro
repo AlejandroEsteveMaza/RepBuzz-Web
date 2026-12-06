@@ -1,0 +1,100 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Page from '../../layouts/Page.astro';
+import LanguageLinks from '../../components/LanguageLinks.astro';
+import StoreLinks from '../../components/StoreLinks.astro';
+import { copy } from '../../content/copy.ts';
+import { appleCredit } from '../../content/credits.ts';
+import { localePath, locales, type Locale } from '../../lib/locales.ts';
+import { privacy, support, terms } from '../../lib/site.ts';
+
+export const getStaticPaths = (() => locales.map(({ code }) => ({
+  params: { locale: localePath(code).slice(1, -1) },
+  props: { code },
+}))) satisfies GetStaticPaths;
+const { code } = Astro.props as { code: Locale };
+const path = localePath(code);
+const screens = `/screens${path}`;
+const text = copy[code];
+---
+<Page locale={code} title={text.title} description={text.description} landing>
+  <a class="skip-link" href="#main">{text.skip}</a>
+  <header class="site-header shell">
+    <a class="brand" href={path}>
+      <img src="/icon.webp" alt="" width="44" height="44" />
+      <span>RepBuzz</span>
+    </a>
+    <details class="language-picker">
+      <summary>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18" />
+        </svg>
+        {text.language}
+      </summary>
+      <nav class="language-menu" aria-label={text.language}><LanguageLinks current={code} /></nav>
+    </details>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero shell" aria-labelledby="headline">
+      <div class="hero-copy">
+        <h1 id="headline" class="hero-title">
+          {text.headline.map((line) => <span>{line}</span>)}
+        </h1>
+        <p class="lead">{text.description}</p>
+        <StoreLinks locale={code} />
+      </div>
+      <div class="hero-media">
+        <div class="timing-sweep" aria-hidden="true"></div>
+        <figure class="timer">
+          <img
+            src={`${screens}timer.webp`}
+            srcset={`${screens}timer-small.webp 390w, ${screens}timer.webp 760w`}
+            sizes="(max-width: 46rem) 68vw, (max-width: 72rem) 31vw, 356px"
+            alt={text.timerAlt}
+            width="760" height="1096" fetchpriority="high"
+          />
+          <figcaption>{text.focus}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="features" aria-labelledby="essential">
+      <div class="feature-layout shell">
+        <div class="feature-copy">
+          <h2 id="essential" class="display-title">{text.essential}</h2>
+          <p>{text.routines}</p>
+          <p>{text.progress}</p>
+        </div>
+        <div class="feature-screens">
+          <img class="routine-screen" src={`${screens}routines.webp`} alt={text.routinesAlt}
+            width="640" height="1391" loading="lazy" decoding="async" />
+          <img class="progress-screen" src={`${screens}progress.webp`} alt={text.progressAlt}
+            width="640" height="1391" loading="lazy" decoding="async" />
+        </div>
+        <div class="privacy-note">
+          <h2>{text.privacyTitle}</h2>
+          <p>{text.privacyText}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing shell" aria-labelledby="download">
+      <img src="/icon.webp" alt="" width="96" height="96" loading="lazy" />
+      <h2 id="download" class="display-title">{text.close}</h2>
+      <StoreLinks locale={code} secondary />
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <div class="footer-row">
+      <p class="wordmark">RepBuzz</p>
+      <ul role="list">
+        <li><a href={privacy}>{text.privacy}</a></li>
+        <li><a href={support}>{text.support}</a></li>
+        <li><a href={terms}>{text.terms}</a></li>
+      </ul>
+    </div>
+    <p class="credit">{appleCredit[code]}</p>
+  </footer>
+</Page>

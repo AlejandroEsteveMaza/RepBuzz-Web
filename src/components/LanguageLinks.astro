@@ -1,0 +1,16 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { locales, type Locale } from '../lib/locales.ts';
+interface Props { current?: Locale }
+const { current } = Astro.props;
+---
+<ul class="locale-links" role="list">
+  {locales.map(({ code, name }) => (
+    <li>
+      <a href={getRelativeLocaleUrl(code)} lang={code} hreflang={code}
+        aria-current={current === code ? 'page' : undefined} data-repbuzz-locale={code}>
+        {name}
+      </a>
+    </li>
+  ))}
+</ul>
